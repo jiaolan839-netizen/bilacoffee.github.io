@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bila Coffee</title>
+    <style>
+      :root {
+        color-scheme: only light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        background-color: #f7efe5;
+        color: #352618;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(247, 239, 229, 0.96);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid #d8c4b2;
+      }
+
+      .nav-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-size: 18px;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #503522;
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #6b4b32;
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover {
+        color: #2f2216;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        padding: 80px 24px;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(247, 239, 229, 0.98), rgba(247, 239, 229, 0.78)),
+          url("https://images.unsplash.com/photo-1642315160505-b3dff3a3c8b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600") center/cover;
+        z-index: -1;
+      }
+
+      .hero-content {
+        max-width: 540px;
+        margin: 0 auto;
+        text-align: center;
+        color: #3a281a;
+      }
+
+      .tagline {
+        display: inline-flex;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 600;
+        color: #ba7a45;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 4vw, 52px);
+        margin: 24px 0 16px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 16px;
+        color: #5d4532;
+        margin-bottom: 32px;
+      }
+
+      .cta-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .cta-group a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .cta-primary {
+        background: #b87446;
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(96, 59, 32, 0.16);
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(96, 59, 32, 0.2);
+      }
+
+      .cta-secondary {
+        border: 1px solid rgba(184, 116, 70, 0.4);
+        background: rgba(255, 255, 255, 0.85);
+        color: #3a281a;
+      }
+
+      .section {
+        padding: 80px 24px;
+      }
+
+      .section h2 {
+        text-align: center;
+        font-size: clamp(26px, 3.2vw, 36px);
+        margin-bottom: 12px;
+        color: #473426;
+      }
+
+      .section p.section-intro {
+        max-width: 640px;
+        margin: 0 auto;
+        text-align: center;
+        color: #6e5138;
+        font-size: 15px;
+      }
+
+      .menu-grid {
+        max-width: 1080px;
+        margin: 48px auto 0;
+        display: grid;
+        gap: 24px;
+      }
+
+      .menu-card {
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(203, 170, 143, 0.4);
+        box-shadow: 0 16px 35px rgba(99, 68, 43, 0.08);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .menu-card div {
+        padding: 24px;
+      }
+
+      .menu-card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: #3c291b;
+      }
+
+      .menu-card p {
+        margin: 0 0 16px;
+        color: #6e5138;
+        font-size: 14px;
+      }
+
+      .menu-price {
+        font-weight: 600;
+        color: #b87446;
+      }
+
+      .info-panels {
+        max-width: 960px;
+        margin: 48px auto 0;
+        display: grid;
+        gap: 20px;
+      }
+
+      .info-panel {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 24px;
+        border: 1px solid rgba(203, 170, 143, 0.4);
+        padding: 28px;
+        text-align: left;
+      }
+
+      .info-panel h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #b87446;
+      }
+
+      .info-panel p {
+        margin: 8px 0;
+        color: #4a3423;
+      }
+
+      .reservation {
+        background: linear-gradient(135deg, #f4e2d1, #f7efe5);
+        border-radius: 32px;
+        padding: 48px 32px;
+        max-width: 840px;
+        margin: 0 auto;
+        text-align: center;
+        border: 1px solid rgba(189, 146, 109, 0.35);
+        box-shadow: 0 20px 45px rgba(99, 68, 43, 0.15);
+      }
+
+      .reservation h2 {
+        margin-bottom: 12px;
+      }
+
+      .reservation p {
+        color: #5f4631;
+        margin-bottom: 28px;
+      }
+
+      .footer {
+        margin-top: 80px;
+        padding: 48px 24px;
+        background: #2f2115;
+        color: #f9f2ea;
+        text-align: center;
+      }
+
+      .footer p {
+        margin: 6px 0;
+        font-size: 14px;
+      }
+
+      .footer a {
+        color: #e7c9ac;
+        text-decoration: none;
+      }
+
+      @media (min-width: 640px) {
+        .cta-group {
+          flex-direction: row;
+        }
+
+        .menu-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .info-panels {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 960px) {
+        .menu-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <span class="brand">Bila Coffee</span>
+        <nav>
+          <a href="#beranda">Beranda</a>
+          <a href="#menu">Menu</a>
+          <a href="#info">Info</a>
+          <a href="#reservasi">Reservasi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="beranda" class="hero">
+        <div class="hero-content">
+          <span class="tagline">kopi & cerita</span>
+          <h1>Bila yang menyapa di setiap cangkir</h1>
+          <p>
+            Bila Coffee menyajikan racikan kopi khas nusantara dengan suasana hangat untuk berbagi cerita. Duduk santai, dengarkan musik, dan temukan rasa favoritmu.
+          </p>
+          <div class="cta-group">
+            <a class="cta-primary" href="#menu">Lihat menu</a>
+            <a class="cta-secondary" href="#reservasi">Pesan meja</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <h2>Menu Favorit</h2>
+        <p class="section-intro">
+          Dibuat dengan biji kopi pilihan dan bahan lokal berkualitas, setiap menu diracik tepat sebelum disajikan agar kesegaran dan rasa terbaik tetap terjaga.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Segelas kopi susu aren" />
+            <div>
+              <h3>Kopi Susu Aren</h3>
+              <p>Espresso house blend dengan gula aren cair dan susu segar, manisnya pas untuk teman ngobrol.</p>
+              <span class="menu-price">Rp28.000</span>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1750877990702-7e7507e4ef01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Ekstraksi espresso dalam gelas takar" />
+            <div>
+              <h3>Manual Brew Flores</h3>
+              <p>Pour-over single origin Flores Bajawa dengan aroma floral dan aftertaste cokelat lembut.</p>
+              <span class="menu-price">Rp32.000</span>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1671038988310-083c9d0942b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Kotak kayu berisi biji kopi" />
+            <div>
+              <h3>Roti Bakar Kayu Manis</h3>
+              <p>Roti sourdough panggang dengan olesan kayu manis, gula palem, dan mentega lokal.</p>
+              <span class="menu-price">Rp24.000</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="info" class="section">
+        <h2>Hangat Setiap Hari</h2>
+        <p class="section-intro">
+          Ruang nyaman untuk pekerja remote, komunitas kreatif, hingga kamu yang ingin me-time ditemani racikan kopi hangat.
+        </p>
+        <div class="info-panels">
+          <div class="info-panel">
+            <h3>Jam buka</h3>
+            <p>Senin – Minggu</p>
+            <p>08.00 – 22.00</p>
+          </div>
+          <div class="info-panel">
+            <h3>Alamat</h3>
+            <p>Tanjung Ngablak, Kec. Banyakan</p>
+            <p>Kabupaten Kediri</p>
+          </div>
+          <div class="info-panel">
+            <h3>Reservasi</h3>
+            <p>+62 895-7028-9280-00</p>
+            <p>Khusus grup 6 orang, hubungi minimal H-1.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservasi" class="section">
+        <div class="reservation">
+          <h2>Pesan Meja Favoritmu</h2>
+          <p>
+            Ingin merayakan momen kecil, rapat santai, atau sekadar menikmati senja? Kami siap membantu. Hubungi kami dan pilih spot favoritmu.
+          </p>
+          <div class="cta-group">
+            <a class="cta-primary" href="https://wa.me/62859702892800">Chat WhatsApp</a>
+            <a class="cta-secondary" href="tel:+62859702892800">Telepon Langsung</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Bila Coffee</p>
+      <p>Jl. Matahari Tanjung Ngablak, Kediri</p>
+      <p>
+        Temukan kami di
+        <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+        &bull;
+        <a href="https://www.tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
+      </p>
+      <p>&copy; <span id="year"></span> Bila Coffee House</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
